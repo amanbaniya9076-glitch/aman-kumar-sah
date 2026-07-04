@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Vlogging Journey</title>
+    <style>
+        /* --- Reset & Base Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* --- Header / Navigation --- */
+        header {
+            background-color: #111;
+            color: #fff;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header h1 {
+            font-size: 1.5rem;
+            color: #ff4757;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 1.5rem;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff4757;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* --- Main Content Layout --- */
+        .container {
+            max-width: 1100px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            margin-bottom: 4rem;
+        }
+
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 3px solid #ff4757;
+            display: inline-block;
+            padding-bottom: 0.3rem;
+        }
+
+        /* --- About Section --- */
+        .about-content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- Personal Info Button & Box --- */
+        .info-btn {
+            background-color: #ff4757;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .info-btn:hover {
+            background-color: #e84118;
+            transform: scale(1.03);
+        }
+
+        /* Hidden by default, toggled with JavaScript */
+        .personal-info-box {
+            display: none; 
+            background: #f1f2f6;
+            border-left: 5px solid #ff4757;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .personal-info-box ul {
+            list-style: none;
+        }
+
+        .personal-info-box li {
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .personal-info-box strong {
+            color: #2f3542;
+        }
+
+        /* --- Featured Video --- */
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .video-container iframe, 
+        .video-container .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .video-placeholder {
+            background-color: #222;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+        }
+
+        /* --- Vlog Gallery Grid --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-body h4 {
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: #111;
+            color: #aaa;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: #ff4757;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 768px) {
+            .hero h2 { font-size: 2rem; }
+            header { flex-direction: column; gap: 1rem; }
+            nav a { margin: 0 0.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Life On Cam Movie🎬</h1>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#featured">Latest Vlog</a>
+            <a href="#gallery">Gallery</a>
+        </nav>
+    </header>
+
+    <div class="hero">
+        <h2>Capturing Moments, Telling Stories</h2>
+        <p>Welcome to my vlogging corner where I share my daily adventures, travel stories, and creative edits.</p>
+    </div>
+
+    <div class="container">
+
+        <section id="about">
+            <h3>My Passion for Vlogging</h3>
+            <div class="about-content">
+                <p>I started vlogging as a way to document my life and share my perspective with the world. What began as simple phone clips has turned into a massive hobby involving camera gear, editing software, and storytelling. For me, vlogging isn't just about recording video—it's about holding onto memories and connecting with people who share the same interests!</p>
+            </div>
+            
+            <button class="info-btn" onclick="toggleInfo()">View Personal Info</button>
+
+            <div id="personalInfo" class="personal-info-box">
+                <ul>
+                    <li><strong>Name:</strong> [Your Name]</li>
+                    <li><strong>Role:</strong> Content Creator & Video Editor</li>
+                    <li><strong>Main Camera:</strong> [Your Camera Model / Smartphone]</li>
+                    <li><strong>Editing Software:</strong> Premiere Pro / CapCut</li>
+                    <li><strong>Favorite Vlog Topic:</strong> Travel & Daily Life</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="featured">
+            <h3>Featured Vlog</h3>
+            <div class="video-container">
+                <div class="video-placeholder">
+                    <p>🎬 [Your Embedded YouTube/Vlog Video Goes Here]</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <h3>Recent Uploads</h3>
+            <div class="grid">
+                
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=500&q=80" alt="Travel Vlog Thumbnail">
+                    <div class="card-body">
+                        <h4>A Weekend in the Mountains</h4>
+                        <p>Exploring hidden trails and camping under the stars. My favorite edit so far!</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1542435503-956c469947f6?auto=format&fit=crop&w=500&q=80" alt="Desk setup Thumbnail">
+                    <div class="card-body">
+                        <h4>My Vlogging Gear & Setup</h4>
+                        <p>A look behind the scenes at the cameras, mics, and software I use to make my videos.</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=500&q=80" alt="Daily life thumbnail">
+                    <div class="card-body">
+                        <h4>Day in the Life: Creative Grind</h4>
+                        <p>Balancing school, hobbies, and scripting the next big project.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <p>© 2026 My Vlogging Hobby Page. Built with HTML & CSS.</p>
+        <p>Subscribe to my journey on <a href="#">YouTube</a> | Follow on <a href="#">Instagram</a></p>
+    </footer>
+
+    <script>
+        function toggleInfo() {
+            var infoBox = document.getElementById("personalInfo");
+            var button = document.querySelector(".info-btn");
+            
+            if (infoBox.style.display === "block") {
+                infoBox.style.display = "none";
+                button.textContent = "View Personal Info";
+            } else {
+                infoBox.style.display = "block";
+                button.textContent = "Hide Personal Info";
+            }
+        }
+    </script>
+
+</body>
+</html>
